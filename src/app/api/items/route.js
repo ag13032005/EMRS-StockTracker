@@ -42,7 +42,7 @@ export async function POST(request) {
     await connectDB();
 
     const body = await request.json();
-    const { name, category, unit, lowStockThreshold } = body;
+    const { name, category, unit, initialStock, totalStock, lowStockThreshold } = body;
 
     if (!name || !category || !unit) {
       return NextResponse.json(
@@ -63,6 +63,7 @@ export async function POST(request) {
       name: name.trim(),
       category,
       unit,
+      totalStock: Number(totalStock || initialStock || 0),
       lowStockThreshold: lowStockThreshold || 5,
     });
 

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import Navbar from '@/components/Navbar';
 
-const CATEGORIES = ['All', 'Grains', 'Pulses', 'Oils', 'Spices', 'Vegetables', 'Dairy', 'Others'];
+const CATEGORIES = ['All', 'Grains & Cereals', 'Pulses & Lentils', 'Oils & Fats', 'Spices', 'Vegetables', 'Dairy', 'Others'];
 
 export default function InventoryPage() {
   const router = useRouter();
@@ -20,7 +20,7 @@ export default function InventoryPage() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
-    category: 'Grains',
+    category: 'Grains & Cereals',
     unit: 'kg',
     initialStock: '',
   });
@@ -64,7 +64,7 @@ export default function InventoryPage() {
 
   const openAddModal = () => {
     setEditItem(null);
-    setFormData({ name: '', category: 'Grains', unit: 'kg', initialStock: '' });
+    setFormData({ name: '', category: 'Grains & Cereals', unit: 'kg', initialStock: '' });
     setFormError('');
     setShowModal(true);
   };
@@ -112,7 +112,7 @@ export default function InventoryPage() {
 
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.error || 'Failed to save item');
+        throw new Error(data.message || data.error || 'Failed to save item');
       }
 
       closeModal();
@@ -321,13 +321,9 @@ export default function InventoryPage() {
                     <label className="form-label">Unit</label>
                     <select name="unit" className="form-select" value={formData.unit} onChange={handleFormChange}>
                       <option value="kg">kg</option>
-                      <option value="liters">liters</option>
+                      <option value="L">L</option>
                       <option value="packets">packets</option>
                       <option value="pieces">pieces</option>
-                      <option value="grams">grams</option>
-                      <option value="ml">ml</option>
-                      <option value="dozen">dozen</option>
-                      <option value="bundles">bundles</option>
                     </select>
                   </div>
                 </div>
