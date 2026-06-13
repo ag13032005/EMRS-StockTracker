@@ -123,6 +123,9 @@ export default function LoginPage() {
             New user?{' '}
             <Link href="/register">Register here</Link>
           </p>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '0.75rem' }}>
+            Designed by - Ex Sergeant Ranjeet, TGT Social
+          </p>
         </div>
       </div>
     </div>

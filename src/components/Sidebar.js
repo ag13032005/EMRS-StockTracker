@@ -63,7 +63,10 @@ export default function Sidebar({ userRole, onLogout, isOpen, onClose }) {
         </nav>
 
         {/* Footer */}
-        <div className="sidebar-footer">
+        <div className="sidebar-footer" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem', textAlign: 'center', padding: '0 0.5rem', lineHeight: '1.3' }}>
+            Designed by - Ex Sergeant Ranjeet, TGT Social
+          </div>
           <button className="sidebar-logout" onClick={onLogout}>
             <span>🚪</span>
             <span>Logout</span>
